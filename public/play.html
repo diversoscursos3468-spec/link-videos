@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player</title>
+<style>
+  html,body{margin:0;height:100%;background:#000}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  .box{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#9ca3af;font:16px sans-serif;text-align:center;padding:16px}
+  .box a{background:#2563eb;color:#fff;font-weight:700;padding:14px 24px;border-radius:10px;text-decoration:none}
+</style>
+</head>
+<body>
+<script>
+(function () {
+  var u = (new URLSearchParams(location.search).get('u') || '').trim();
+  var m, embed = null;
+
+  if ((m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/)))
+    embed = 'https://www.youtube.com/embed/' + m[1] + '?rel=0';
+  else if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || u.match(/drive\.google\.com\/open\?(?:.*&)?id=([\w-]+)/)))
+    embed = 'https://drive.google.com/file/d/' + m[1] + '/preview';
+  else if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))
+    embed = 'https://player.vimeo.com/video/' + m[1];
+  else if ((m = u.match(/mediadelivery\.net\/(?:play|embed)\/(\d+)\/([\w-]+)/)))
+    embed = 'https://iframe.mediadelivery.net/embed/' + m[1] + '/' + m[2];
+  else if ((m = u.match(/t\.me\/(?:s\/)?(\w+)\/(\d+)/)))
+    embed = 'https://t.me/' + m[1] + '/' + m[2] + '?embed=1&mode=tme';
+
+  if (embed) {
+    var f = document.createElement('iframe');
+    f.src = embed;
+    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    f.allowFullscreen = true;
+    document.body.appendChild(f);
+    return;
+  }
+
+  var d = document.createElement('div');
+  d.className = 'box';
+  if (/^https?:\/\//i.test(u)) {
+    var a = document.createElement('a');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = 'Abrir vídeo';
+    d.appendChild(a);
+  } else {
+    d.textContent = 'Link de vídeo inválido.';
+  }
+  document.body.appendChild(d);
+})();
+</script>
+</body>
+</html>
