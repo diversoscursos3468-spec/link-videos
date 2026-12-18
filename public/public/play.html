@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerador de link do player</title>
+<style>
+  body{font-family:sans-serif;max-width:640px;margin:30px auto;padding:0 16px;color:#111827}
+  input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-size:15px}
+  button,a.b{display:inline-block;margin:10px 8px 0 0;padding:12px 18px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+  #out{word-break:break-all;background:#f1f5f9;padding:12px;border-radius:8px;margin-top:16px;display:none}
+</style>
+</head>
+<body>
+<h2>Gerador de link do player</h2>
+<p>Cole o link do YouTube, Google Drive, Vimeo ou post de canal público do Telegram.</p>
+<input id="u" placeholder="Cole o link do vídeo">
+<button onclick="gerar()">Gerar link do player</button>
+<div id="out"></div>
+<div id="acts" style="display:none">
+  <button onclick="copiar()">Copiar</button>
+  <a class="b" id="test" target="_blank" rel="noopener">Testar</a>
+</div>
+<script>
+var link='';
+function gerar(){
+  var v=document.getElementById('u').value.trim();
+  if(!v){alert('Cole um link.');return;}
+  link=location.origin+'/play.html?u='+encodeURIComponent(v);
+  var o=document.getElementById('out');
+  o.textContent=link;o.style.display='block';
+  document.getElementById('acts').style.display='block';
+  document.getElementById('test').href=link;
+}
+function copiar(){
+  navigator.clipboard.writeText(link).then(function(){alert('Link copiado!');});
+}
+</script>
+</body>
+</html>
